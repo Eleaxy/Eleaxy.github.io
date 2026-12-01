@@ -1,0 +1,53 @@
+{
+  "id": "stage-15",
+  "title": "BotanicalHall",
+  "date": "2026-12-01",
+  "image": {
+    "source": "https://github.com/Eleaxy/Eleaxy.github.io/releases/tag/stages",
+    "alt": "A botanical conservatory exhibition hall with illuminated glass plant vitrines, wooden walkway, and fern wall mural at dusk",
+    "local": "/images/stages/stage-15-22657ff2fc.jpg"
+  },
+  "compare": {
+    "before": {
+      "local": "/images/stages/stage-15-day-28f48bcac0.jpg",
+      "label": "Day",
+      "labelZh": "白天",
+      "alt": "Botanical conservatory exhibition hall in bright daylight with dappled sunbeams"
+    },
+    "after": {
+      "local": "/images/stages/stage-15-22657ff2fc.jpg",
+      "label": "Night",
+      "labelZh": "夜晚",
+      "alt": "Botanical conservatory exhibition hall at dusk with illuminated glass vitrines and fireflies"
+    },
+    "initial": 50
+  },
+  "readme": [
+    "This scene is only applicable to Cycles rendering. Please modify it yourself for EEVEE.",
+    "Modifications and secondary distribution are allowed, the author must be credited.",
+    "Commercial use is prohibited.",
+    "Usage requires crediting the author (C_Panthera-uncia).",
+    "Includes built-in day/night lighting collections, fireflies, and multiple preset cameras.",
+    "Blender version 5.3.0"
+  ],
+  "blender_version": "Blender version 5.3.0",
+  "usage_terms": [
+    "This scene is only applicable to Cycles rendering. Please modify it yourself for EEVEE.",
+    "Modifications and secondary distribution are allowed, the author must be credited.",
+    "Commercial use is prohibited.",
+    "Usage requires crediting the author (C_Panthera-uncia)."
+  ],
+  "download_urls": [
+    {
+      "text": "GitHub Releases",
+      "href": "https://github.com/Eleaxy/Eleaxy.github.io/releases/download/stages/Botanical-Hall.blend"
+    }
+  ],
+  "source_url": "https://github.com/Eleaxy/Eleaxy.github.io/releases/tag/stages",
+  "all_links": [
+    {
+      "text": "GitHub Releases",
+      "href": "https://github.com/Eleaxy/Eleaxy.github.io/releases/tag/stages"
+    }
+  ]
+}

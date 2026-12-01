@@ -595,6 +595,109 @@
     target.append(header, list);
   }
 
+  function renderStageCompare(stage) {
+    const cmp = stage.compare;
+    const zh = isChinese();
+    const initial = Number.isFinite(cmp.initial) ? Math.max(0, Math.min(100, cmp.initial)) : 50;
+    const beforeLabel = zh ? (cmp.before.labelZh || cmp.before.label || '白天') : (cmp.before.label || 'Day');
+    const afterLabel = zh ? (cmp.after.labelZh || cmp.after.label || '夜晚') : (cmp.after.label || 'Night');
+    const hintPrefix = zh ? '左右拖动竖线对比灯光效果' : 'Drag divider to compare lighting';
+
+    const wrap = element('div', 'stage-compare-block');
+    const box = element('div', 'stage-compare');
+    box.dataset.stageCompare = '';
+    box.dataset.hintPrefix = hintPrefix;
+    box.dataset.transitionStageHero = '';
+    box.dataset.transitionStage = stage.id;
+    box.style.setProperty('--compare-pos', `${initial}%`);
+    box.style.setProperty('view-transition-name', 'stage-media');
+
+    const afterImg = element('img', 'stage-compare-image stage-compare-after');
+    afterImg.src = cmp.after.local;
+    afterImg.alt = cmp.after.alt || `${stage.title} (${afterLabel})`;
+    afterImg.width = 1024;
+    afterImg.height = 438;
+
+    const beforeImg = element('img', 'stage-compare-image stage-compare-before');
+    beforeImg.src = cmp.before.local;
+    beforeImg.alt = cmp.before.alt || `${stage.title} (${beforeLabel})`;
+    beforeImg.width = 1024;
+    beforeImg.height = 438;
+
+    const lBefore = element('span', 'stage-compare-label stage-compare-label-before', beforeLabel);
+    const lAfter = element('span', 'stage-compare-label stage-compare-label-after', afterLabel);
+
+    const range = element('input', 'stage-compare-range');
+    range.type = 'range';
+    range.min = '0';
+    range.max = '100';
+    range.step = '0.2';
+    range.value = String(initial);
+    range.setAttribute('aria-label', hintPrefix);
+
+    const divider = element('div', 'stage-compare-divider');
+    divider.setAttribute('aria-hidden', 'true');
+    divider.append(element('div', 'stage-compare-handle'));
+
+    box.append(afterImg, beforeImg, lBefore, lAfter, range, divider);
+
+    const hintRow = element('div', 'stage-compare-hint');
+    const hintText = element('span', null, `${hintPrefix} · ${Math.round(initial)}%`);
+    hintText.dataset.compareHint = '';
+    const presets = element('div', 'stage-compare-presets');
+    presets.setAttribute('role', 'group');
+    [
+      { val: 100, text: zh ? `纯${beforeLabel}` : `Full ${beforeLabel}` },
+      { val: 50, text: '50 / 50' },
+      { val: 0, text: zh ? `纯${afterLabel}` : `Full ${afterLabel}` },
+    ].forEach(item => {
+      const btn = element('button', 'stage-compare-preset', item.text);
+      btn.type = 'button';
+      btn.dataset.comparePreset = String(item.val);
+      btn.setAttribute('aria-pressed', String(Math.abs(item.val - initial) < 0.5));
+      presets.append(btn);
+    });
+    hintRow.append(hintText, presets);
+    wrap.append(box, hintRow);
+    return wrap;
+  }
+
+  function hydrateStageCompare(root) {
+    root.querySelectorAll('[data-stage-compare]').forEach(box => {
+      if (box.dataset.compareBound === 'true') return;
+      box.dataset.compareBound = 'true';
+      const wrap = box.closest('.stage-compare-block') || box.parentElement;
+      const range = box.querySelector('.stage-compare-range');
+      const lBefore = box.querySelector('.stage-compare-label-before');
+      const lAfter = box.querySelector('.stage-compare-label-after');
+      const hint = wrap?.querySelector('[data-compare-hint]');
+      const prefix = box.dataset.hintPrefix || '';
+      if (!range) return;
+
+      const setPos = (value) => {
+        const clamped = Math.max(0, Math.min(100, Number(value)));
+        box.style.setProperty('--compare-pos', `${clamped.toFixed(2)}%`);
+        range.value = String(clamped);
+        lBefore?.classList.toggle('is-dimmed', clamped < 11);
+        lAfter?.classList.toggle('is-dimmed', clamped > 89);
+        if (hint) hint.textContent = `${prefix} · ${Math.round(clamped)}%`;
+        wrap?.querySelectorAll('[data-compare-preset]').forEach(btn => {
+          btn.setAttribute('aria-pressed', String(Math.abs(Number(btn.dataset.comparePreset) - clamped) < 0.5));
+        });
+      };
+
+      range.addEventListener('input', () => setPos(range.value));
+      range.addEventListener('pointerdown', () => box.classList.add('is-dragging'));
+      const endDrag = () => box.classList.remove('is-dragging');
+      range.addEventListener('pointerup', endDrag);
+      range.addEventListener('pointercancel', endDrag);
+      range.addEventListener('blur', endDrag);
+      wrap?.querySelectorAll('[data-compare-preset]').forEach(btn => {
+        btn.addEventListener('click', () => setPos(btn.dataset.comparePreset));
+      });
+    });
+  }
+
   function renderDetail(target, stage, route) {
     const detail = element('article', 'record-detail stage-detail');
     detail.dataset.testid = 'stage-detail';
@@ -605,14 +708,20 @@
     back.dataset.internalViewHistoryBack = '';
     back.dataset.internalViewFallbackReplace = '';
     back.href = origins.get(route.origin) || '/stages.html';
-    const image = window.ResourceArchiveStages.image(stage, 'stage-hero-image');
-    image.dataset.stageImageId = stage.id;
-    image.dataset.transitionStageHero = '';
-    image.dataset.transitionStage = stage.id;
-    image.width = 2560;
-    image.height = 1080;
-    image.style.setProperty('view-transition-name', 'stage-media');
-    detail.append(back, element('p', 'eyebrow', stage.date), element('h1', null, stageTitle(stage)), image);
+    let heroMedia;
+    if (stage.compare?.before?.local && stage.compare?.after?.local) {
+      heroMedia = renderStageCompare(stage);
+    } else {
+      const image = window.ResourceArchiveStages.image(stage, 'stage-hero-image');
+      image.dataset.stageImageId = stage.id;
+      image.dataset.transitionStageHero = '';
+      image.dataset.transitionStage = stage.id;
+      image.width = 2560;
+      image.height = 1080;
+      image.style.setProperty('view-transition-name', 'stage-media');
+      heroMedia = image;
+    }
+    detail.append(back, element('p', 'eyebrow', stage.date), element('h1', null, stageTitle(stage)), heroMedia);
     if (stage.blender_version) detail.append(element('p', 'version-badge', stageCopy(stage.blender_version)));
     detail.append(
       textList(translate('stages-readme'), (stage.readme || []).map(stageCopy)),
@@ -747,6 +856,7 @@
         window.ResourceArchiveStages.configureImage(image, stage, image.className);
       }
     });
+    hydrateStageCompare(root);
     window.ResourceArchiveStageMediaMotion?.enhance(root);
     window.ResourceArchivePixelField?.refreshTargets();
   }

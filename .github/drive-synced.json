@@ -20,6 +20,13 @@
       "kind": "stage",
       "slug": "stage-14",
       "title": "切尔诺贝利 / Chernobyl"
+    },
+    "1OXcmVQKQXxHW23Z93xUNeRiPTwVkzaDQ": {
+      "fileName": "stage-15-botanical-hall-compare_cloud_bundle_v2.zip",
+      "sha256": "f9966817d05184712c42e5df0afa9bc7d4fe91f2a6cb8ad07b59dfffec17b0c0",
+      "kind": "stage",
+      "slug": "stage-15",
+      "title": "活体植物陈列厅 / BotanicalHall (含昼夜对比滑块)"
     }
   }
 }
