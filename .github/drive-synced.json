@@ -27,6 +27,13 @@
       "kind": "stage",
       "slug": "stage-15",
       "title": "活体植物陈列厅 / BotanicalHall (含昼夜对比滑块)"
+    },
+    "1m6PnW3SrtJrrOhGCVbl8msY1TZAMBQOF": {
+      "fileName": "stage-16-antarctic-charcot_cloud_bundle_v2.zip",
+      "sha256": "25007b80e694562c3d5a4f632321e8baddc64b42ab43578261a5888e6e813ae8",
+      "kind": "stage",
+      "slug": "stage-16",
+      "title": "南极冰海 · 夏古号 / AntarcticCharcot (含多图画廊)"
     }
   }
 }

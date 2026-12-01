@@ -698,6 +698,95 @@
     });
   }
 
+  function renderStageGallery(stage) {
+    const items = Array.isArray(stage.gallery) ? stage.gallery.filter(item => item?.local) : [];
+    if (items.length === 0) return null;
+    const zh = isChinese();
+    const section = element('section', 'stage-gallery');
+    section.dataset.stageGallery = '';
+    section.setAttribute('aria-label', zh ? '更多场景预览' : 'More stage views');
+
+    items.forEach((item, idx) => {
+      const figure = element('figure', 'stage-gallery-item');
+      const captionText = zh ? (item.captionZh || item.caption || '') : (item.caption || '');
+      const btn = element('button', 'stage-gallery-zoom');
+      btn.type = 'button';
+      btn.dataset.stageGalleryZoom = '';
+      btn.dataset.stageGallerySrc = item.local;
+      btn.dataset.stageGalleryCaption = captionText;
+      btn.setAttribute('aria-label', zh ? `查看原图：${captionText || idx + 1}` : `View full image: ${captionText || idx + 1}`);
+
+      const img = element('img');
+      img.src = item.local;
+      img.alt = item.alt || captionText || `${stage.title} view ${idx + 1}`;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      btn.append(img);
+      figure.append(btn);
+
+      if (captionText) {
+        const cap = element('figcaption', 'stage-gallery-caption');
+        cap.append(
+          element('span', null, captionText),
+          element('span', 'stage-gallery-index', `${String(idx + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`),
+        );
+        figure.append(cap);
+      }
+      section.append(figure);
+    });
+    return section;
+  }
+
+  function closeStageLightbox() {
+    document.getElementById('stage-gallery-lightbox')?.remove();
+  }
+
+  function openStageLightbox(src, alt, caption) {
+    closeStageLightbox();
+    const overlay = element('div', 'stage-lightbox');
+    overlay.id = 'stage-gallery-lightbox';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    const closeBtn = element('button', 'stage-lightbox-close', '×');
+    closeBtn.type = 'button';
+    closeBtn.setAttribute('aria-label', isChinese() ? '关闭原图' : 'Close full-size image');
+    const img = element('img');
+    img.src = src;
+    img.alt = alt || '';
+    overlay.append(closeBtn, img);
+    if (caption) overlay.append(element('div', 'stage-lightbox-caption', caption));
+    document.body.append(overlay);
+
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        document.removeEventListener('keydown', onKey);
+        closeStageLightbox();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    const dismiss = () => {
+      document.removeEventListener('keydown', onKey);
+      closeStageLightbox();
+    };
+    closeBtn.addEventListener('click', dismiss);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay || e.target === img) dismiss();
+    });
+  }
+
+  function hydrateStageGallery(root) {
+    root.querySelectorAll('[data-stage-gallery-zoom]').forEach(btn => {
+      if (btn.dataset.galleryBound === 'true') return;
+      btn.dataset.galleryBound = 'true';
+      btn.addEventListener('click', () => {
+        const src = btn.dataset.stageGallerySrc;
+        const cap = btn.dataset.stageGalleryCaption || '';
+        const img = btn.querySelector('img');
+        if (src) openStageLightbox(src, img?.alt || '', cap);
+      });
+    });
+  }
+
   function renderDetail(target, stage, route) {
     const detail = element('article', 'record-detail stage-detail');
     detail.dataset.testid = 'stage-detail';
@@ -722,6 +811,8 @@
       heroMedia = image;
     }
     detail.append(back, element('p', 'eyebrow', stage.date), element('h1', null, stageTitle(stage)), heroMedia);
+    const gallery = renderStageGallery(stage);
+    if (gallery) detail.append(gallery);
     if (stage.blender_version) detail.append(element('p', 'version-badge', stageCopy(stage.blender_version)));
     detail.append(
       textList(translate('stages-readme'), (stage.readme || []).map(stageCopy)),
@@ -857,6 +948,7 @@
       }
     });
     hydrateStageCompare(root);
+    hydrateStageGallery(root);
     window.ResourceArchiveStageMediaMotion?.enhance(root);
     window.ResourceArchivePixelField?.refreshTargets();
   }

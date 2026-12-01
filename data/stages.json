@@ -1,5 +1,69 @@
 [
   {
+    "id": "stage-16",
+    "title": "AntarcticCharcot",
+    "date": "2026-12-01",
+    "image": {
+      "source": "https://github.com/Eleaxy/Eleaxy.github.io/releases/tag/stages",
+      "alt": "Le Commandant Charcot polar icebreaker cruise ship anchored in an Antarctic ice bay under starlight",
+      "local": "/images/stages/stage-16-88d4010f6b.jpg"
+    },
+    "gallery": [
+      {
+        "local": "/images/stages/stage-16-01-01d589f032.jpg",
+        "caption": "Aurora & Polar Ice Bay Overview",
+        "captionZh": "极光与南极冰湾全景",
+        "alt": "Wide aerial view of Le Commandant Charcot in an Antarctic ice bay beneath green aurora borealis"
+      },
+      {
+        "local": "/images/stages/stage-16-02-4b92a16ef4.jpg",
+        "caption": "Aft Blue Lagoon & Inneq Deck Bar",
+        "captionZh": "艉部蓝泻湖与户外吧台",
+        "alt": "Aft heated infinity pool and outdoor deck bar overlooking Antarctic snow peaks and aurora"
+      },
+      {
+        "local": "/images/stages/stage-16-03-7666f077f0.jpg",
+        "caption": "Observatory Lounge & Grand Piano",
+        "captionZh": "观景酒廊与三角钢琴",
+        "alt": "Warm interior lounge with grand piano and panoramic windows facing Antarctic icebergs"
+      },
+      {
+        "local": "/images/stages/stage-16-04-cf835dc420.jpg",
+        "caption": "Starboard Ice Floe & Weddell Seals",
+        "captionZh": "浮冰海豹视角与极光船舷",
+        "alt": "Weddell seals resting on an ice floe facing the illuminated starboard hull under aurora"
+      }
+    ],
+    "readme": [
+      "This scene is only applicable to Cycles rendering. Please modify it yourself for EEVEE.",
+      "Modifications and secondary distribution are allowed, the author must be credited.",
+      "Commercial use is prohibited.",
+      "Usage requires crediting the author (C_Panthera-uncia).",
+      "Includes full ship exterior and interiors (Blue Lagoon, Observatory Lounge, bridge, cabins), Antarctic icebergs, Weddell seals, aurora sky, and 12+ preset cameras.",
+      "Blender version 5.3.0"
+    ],
+    "blender_version": "Blender version 5.3.0",
+    "usage_terms": [
+      "This scene is only applicable to Cycles rendering. Please modify it yourself for EEVEE.",
+      "Modifications and secondary distribution are allowed, the author must be credited.",
+      "Commercial use is prohibited.",
+      "Usage requires crediting the author (C_Panthera-uncia)."
+    ],
+    "download_urls": [
+      {
+        "text": "GitHub Releases",
+        "href": "https://github.com/Eleaxy/Eleaxy.github.io/releases/download/stages/Antarctic-Charcot-V7.3.blend"
+      }
+    ],
+    "source_url": "https://github.com/Eleaxy/Eleaxy.github.io/releases/tag/stages",
+    "all_links": [
+      {
+        "text": "GitHub Releases",
+        "href": "https://github.com/Eleaxy/Eleaxy.github.io/releases/tag/stages"
+      }
+    ]
+  },
+  {
     "id": "stage-15",
     "title": "BotanicalHall",
     "date": "2026-12-01",
