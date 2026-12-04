@@ -41,6 +41,13 @@
       "kind": "files",
       "slug": "stage-15-split-cover",
       "title": "活体植物陈列厅 50/50 昼夜拼接封面"
+    },
+    "1WEhV7cqoirf5dYaOd68NGFzbIHX1tWP0": {
+      "fileName": "plugin-motion-adaptive-fix_cloud_bundle_v2.zip",
+      "sha256": "b19fca02f4d94a349a0bdf08cba3e28ed861023d1807f7b247a11251dd98f801",
+      "kind": "files",
+      "slug": "plugin-motion-adaptive-fix",
+      "title": "动作自适应修复插件 v1.0 (Plugins 板块)"
     }
   }
 }

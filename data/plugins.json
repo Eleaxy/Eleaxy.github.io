@@ -1,5 +1,25 @@
 [
   {
+    "id": "motion-adaptive-fix",
+    "name": "动作自适应修复插件",
+    "provider": "C_Panthera-uncia",
+    "detail_path": "/plugins.html?plugin=motion-adaptive-fix",
+    "summary": {
+      "en": "Automated Blender 4.2+ / 5.x add-on for fixing cross-character VMD motion clipping, foot sliding, hovering, and footwear retargeting (¥200 RMB).",
+      "zh": "面向 Blender 4.2+ / 5.x 的跨角色 3D 动作穿模、滑步、浮空与鞋型自适应修复插件（¥200 RMB，点进详情页查看动态对照与联系方式）。"
+    },
+    "release_tag": "v1.0",
+    "compatibility": {
+      "en": "Blender 4.2+ / 5.x",
+      "zh": "Blender 4.2+ / 5.x"
+    },
+    "license": {
+      "en": "¥200 RMB · QQ 3600219124 / sakira57313855@gmail.com",
+      "zh": "¥200 RMB · 联系 QQ 3600219124 或邮箱获取"
+    },
+    "external_destinations": []
+  },
+  {
     "id": "automation-flow",
     "name": "Automation Flow",
     "provider": "卿上翎 / Ling-QS",

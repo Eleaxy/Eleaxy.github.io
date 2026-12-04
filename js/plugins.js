@@ -4,7 +4,7 @@
   let container = document.getElementById('plugins');
   if (!container) return;
 
-  const validIds = new Set(['automation-flow', 'autocel']);
+  const validIds = new Set(['motion-adaptive-fix', 'automation-flow', 'autocel']);
   const automationFlowCategoryHashes = new Set([
     '#automation-flow-group-flow',
     '#automation-flow-group-property',
@@ -43,6 +43,7 @@
   let contentTableRetryPromise = null;
   const transitionNames = Object.freeze({
     'automation-flow': { title: 'plugin-title-automation-flow' },
+    'motion-adaptive-fix': { title: 'plugin-title-motion-adaptive-fix' },
     autocel: { title: 'plugin-title-autocel', art: 'plugin-art-autocel' },
   });
 
@@ -119,7 +120,7 @@
   }
 
   function safeDetailPath(value) {
-    return typeof value === 'string' && /^\/plugins\.html\?plugin=(automation-flow|autocel)$/.test(value) ? value : null;
+    return typeof value === 'string' && /^\/plugins\.html\?plugin=(motion-adaptive-fix|automation-flow|autocel)$/.test(value) ? value : null;
   }
 
   function currentHistoryState() {
@@ -637,7 +638,7 @@
 
   function detailTitle(id) {
     const zh = window.resourceArchiveI18n?.language === 'zh';
-    const name = id === 'autocel' ? 'AutoCel' : 'Automation Flow';
+    const name = id === 'motion-adaptive-fix' ? '动作自适应修复插件' : (id === 'autocel' ? 'AutoCel' : 'Automation Flow');
     return `${name} · ${zh ? '资源档案' : 'Resource Archive'}`;
   }
 
@@ -666,7 +667,7 @@
 
   function detailSkeleton(id) {
     const copy = text();
-    const name = id === 'autocel' ? 'AutoCel' : 'Automation Flow';
+    const name = id === 'motion-adaptive-fix' ? '动作自适应修复插件' : (id === 'autocel' ? 'AutoCel' : 'Automation Flow');
     const wrapper = document.createElement('div');
     wrapper.className = 'plugin-detail-shell plugin-detail-skeleton';
     wrapper.dataset.pluginDetailSkeleton = id;

@@ -1,5 +1,5 @@
 (() => {
-  const validIds = new Set(['automation-flow', 'autocel']);
+  const validIds = new Set(['motion-adaptive-fix', 'automation-flow', 'autocel']);
   const sourceKinds = new Set([
     'repository_verified',
     'isolated_gui_capture',
@@ -15,6 +15,7 @@
   let renderLanguage = null;
   const pluginTransitionNames = Object.freeze({
     'automation-flow': { title: 'plugin-title-automation-flow' },
+    'motion-adaptive-fix': { title: 'plugin-title-motion-adaptive-fix' },
     autocel: { title: 'plugin-title-autocel', art: 'plugin-art-autocel' },
   });
   const transitionName = (recordId, part) => pluginTransitionNames[recordId]?.[part] || '';
