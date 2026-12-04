@@ -48,6 +48,13 @@
       "kind": "files",
       "slug": "plugin-motion-adaptive-fix",
       "title": "动作自适应修复插件 v1.0 (Plugins 板块)"
+    },
+    "1Luw78RBvaAWh_NBhJ2mpc1WKUIpClB9q": {
+      "fileName": "plugin-motion-adaptive-fix-bilingual_cloud_bundle_v2.zip",
+      "sha256": "e756abe7cd41ea2527ce9477d051dc1ef3abf9b817056ded10678bb5cc9893c5",
+      "kind": "files",
+      "slug": "plugin-motion-adaptive-fix-bilingual",
+      "title": "动作自适应修复插件 v1.0 双语支持与详情校验修复"
     }
   }
 }

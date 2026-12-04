@@ -389,7 +389,7 @@
     const overview = document.createElement('div');
     overview.className = 'plugin-overview';
     const heading = document.createElement('h2');
-    heading.textContent = record.name;
+    heading.textContent = localized(record.display_name) || record.name;
     heading.dataset.pluginTransitionTitle = record.id;
     overview.append(heading);
     if (record.id === 'autocel') {
@@ -638,7 +638,7 @@
 
   function detailTitle(id) {
     const zh = window.resourceArchiveI18n?.language === 'zh';
-    const name = id === 'motion-adaptive-fix' ? '动作自适应修复插件' : (id === 'autocel' ? 'AutoCel' : 'Automation Flow');
+    const name = id === 'motion-adaptive-fix' ? (window.resourceArchiveI18n?.language === 'zh' ? '动作自适应修复插件' : 'Motion Adaptive Fix') : (id === 'autocel' ? 'AutoCel' : 'Automation Flow');
     return `${name} · ${zh ? '资源档案' : 'Resource Archive'}`;
   }
 
@@ -667,7 +667,7 @@
 
   function detailSkeleton(id) {
     const copy = text();
-    const name = id === 'motion-adaptive-fix' ? '动作自适应修复插件' : (id === 'autocel' ? 'AutoCel' : 'Automation Flow');
+    const name = id === 'motion-adaptive-fix' ? (window.resourceArchiveI18n?.language === 'zh' ? '动作自适应修复插件' : 'Motion Adaptive Fix') : (id === 'autocel' ? 'AutoCel' : 'Automation Flow');
     const wrapper = document.createElement('div');
     wrapper.className = 'plugin-detail-shell plugin-detail-skeleton';
     wrapper.dataset.pluginDetailSkeleton = id;

@@ -1,7 +1,7 @@
 [
   {
     "id": "motion-adaptive-fix",
-    "name": "动作自适应修复插件",
+    "name": "Motion Adaptive Fix",
     "provider": "C_Panthera-uncia",
     "detail_path": "/plugins.html?plugin=motion-adaptive-fix",
     "summary": {
@@ -17,7 +17,11 @@
       "en": "¥200 RMB · QQ 3600219124 / sakira57313855@gmail.com",
       "zh": "¥200 RMB · 联系 QQ 3600219124 或邮箱获取"
     },
-    "external_destinations": []
+    "external_destinations": [],
+    "display_name": {
+      "en": "Motion Adaptive Fix",
+      "zh": "动作自适应修复插件"
+    }
   },
   {
     "id": "automation-flow",
