@@ -4,7 +4,7 @@
   const detailView = window.ResourceArchiveNodeDetail;
   const routerApi = window.ResourceArchiveInternalViewRouter;
   const wordmark = window.ResourceArchiveNodeWordmark;
-  const BLUEISH_THUMBNAIL_BASE_URL = 'https://blender-assets.blueish.workers.dev/';
+  const BLUEISH_THUMBNAIL_BASE_URL = 'https://assets.blueish.cn/';
   // This legacy catalog record remains in the source index, but the current
   // Blueish asset library and the audited Blender corpus contain no matching
   // node group. Keep it visible without presenting a fabricated thumbnail.

@@ -1,6 +1,6 @@
 (() => {
   const focusableSelector = 'a[href], button, input, select, textarea, [tabindex]';
-  const remoteAssetLibraryUrl = 'https://blender-assets.blueish.workers.dev/';
+  const remoteAssetLibraryUrl = 'https://assets.blueish.cn/';
 
   function isReducedMotion() {
     return matchMedia('(prefers-reduced-motion: reduce)').matches;

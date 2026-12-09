@@ -55,6 +55,13 @@
       "kind": "files",
       "slug": "plugin-motion-adaptive-fix-bilingual",
       "title": "动作自适应修复插件 v1.0 双语支持与详情校验修复"
+    },
+    "1759bLzKj0RDgIRnVcG9v8bWGL3aBOPkH": {
+      "fileName": "domain-cname-and-blueish-assets_cloud_bundle_v2.zip",
+      "sha256": "26d02bff013acc96224e7218d7ec8b404fffa40b9ea5b8cce73993abc57f3034",
+      "kind": "repo_sync",
+      "slug": "domain-cname-and-blueish-assets",
+      "title": "Sync CNAME (zsxuebao.cn) & switch remote asset library to assets.blueish.cn"
     }
   }
 }
