@@ -62,6 +62,13 @@
       "kind": "repo_sync",
       "slug": "domain-cname-and-blueish-assets",
       "title": "Sync CNAME (zsxuebao.cn) & switch remote asset library to assets.blueish.cn"
+    },
+    "16CRG4WXZBVXuB4TpuQFocAIhOI6HwTcw": {
+      "fileName": "stage-17-autumn-courtyard_cloud_bundle_v2.zip",
+      "sha256": "a41776d218b364c374a8ce090be9acae21e898623c72e8d441d2d5ff72fb291d",
+      "kind": "stage",
+      "slug": "stage-17-autumn-courtyard",
+      "title": "AutumnCourtyard (秋日庭院)"
     }
   }
 }

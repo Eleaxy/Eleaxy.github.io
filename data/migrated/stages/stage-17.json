@@ -1,0 +1,52 @@
+{
+  "id": "stage-17",
+  "title": "AutumnCourtyard",
+  "date": "2026-12-10",
+  "image": {
+    "source": "https://github.com/Eleaxy/Eleaxy.github.io/releases/tag/stages",
+    "alt": "Japanese autumn zen courtyard viewed from a tatami veranda through open shoji doors with stone lantern, bamboo shishi-odoshi, and maple foliage",
+    "local": "/images/stages/stage-17-355f6e7476.jpg"
+  },
+  "gallery": [
+    {
+      "local": "/images/stages/stage-17-01-a60aeb3c19.jpg",
+      "caption": "Shishi-odoshi Bamboo Fountain (Filling)",
+      "captionZh": "添水 · 蓄水",
+      "alt": "Close-up of bamboo shishi-odoshi water feature filling with water above a stone tsukubai basin"
+    },
+    {
+      "local": "/images/stages/stage-17-02-8508795060.jpg",
+      "caption": "Shoji Closing, Canopy & Tipping Sequence",
+      "captionZh": "动作与侧视核验",
+      "alt": "Four-panel verification sheet showing 58mm pan, closed shoji doors at frame 150, autumn canopy view, and shishi-odoshi tipping water at frame 186.3"
+    }
+  ],
+  "readme": [
+    "This scene is only applicable to Cycles rendering. Please modify it yourself for EEVEE.",
+    "Modifications and secondary distribution are allowed, the author must be credited.",
+    "Commercial use is prohibited.",
+    "Usage requires crediting the author (C_Panthera-uncia).",
+    "Includes tatami veranda (engawa), animated sliding shoji doors, bamboo shishi-odoshi water feature with filling and tipping animation, karesansui gravel garden, stone lantern, autumn maple/ginkgo foliage, and preset cameras.",
+    "Blender version 5.3.0"
+  ],
+  "blender_version": "Blender version 5.3.0",
+  "usage_terms": [
+    "This scene is only applicable to Cycles rendering. Please modify it yourself for EEVEE.",
+    "Modifications and secondary distribution are allowed, the author must be credited.",
+    "Commercial use is prohibited.",
+    "Usage requires crediting the author (C_Panthera-uncia)."
+  ],
+  "download_urls": [
+    {
+      "text": "GitHub Releases",
+      "href": "https://github.com/Eleaxy/Eleaxy.github.io/releases/download/stages/Autumn-Courtyard.blend"
+    }
+  ],
+  "source_url": "https://github.com/Eleaxy/Eleaxy.github.io/releases/tag/stages",
+  "all_links": [
+    {
+      "text": "GitHub Releases",
+      "href": "https://github.com/Eleaxy/Eleaxy.github.io/releases/tag/stages"
+    }
+  ]
+}
